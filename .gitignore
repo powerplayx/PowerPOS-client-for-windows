@@ -1,0 +1,8 @@
+﻿build/
+dist/
+*.msi
+*.zip
+*.wixpdb
+*.log
+*.nupkg
+
