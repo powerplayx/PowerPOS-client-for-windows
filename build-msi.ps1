@@ -49,7 +49,7 @@ A '            </File>'
 A '          </Component>'
 $refs = @('MainApp')
 $i = 0
-foreach ($file in Get-ChildItem $dist -File | Where-Object { $_.Name -ne 'PowerPOS client for window.exe' -and $_.Name -ne 'app.ico' }) {
+foreach ($file in Get-ChildItem $dist -File | Where-Object { $_.Name -ne 'PowerPOS client for window.exe' -and $_.Name -ne 'app.ico' -and $_.Name -ne 'VersionInfo.cs' }) {
     $i++
     $component = 'Comp{0:D3}' -f $i
     $fileId = 'File{0:D3}' -f $i
@@ -93,5 +93,5 @@ if (Test-Path $portableStage) { Remove-Item $portableStage -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $portableStage | Out-Null
 Get-ChildItem $dist -Force | Where-Object { $_.Name -ne 'VersionInfo.cs' } |
     ForEach-Object { Copy-Item $_.FullName $portableStage -Recurse -Force }
-Compress-Archive -Path (Join-Path $portableStage '*') -DestinationPath $zip -CompressionLevel Optimal
+Compress-Archive -Path (Join-Path $portableStage '*') -DestinationPath $zip -CompressionLevel Optimal -Force
 Get-Item $zip | Select-Object Name, Length, LastWriteTime

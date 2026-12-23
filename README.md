@@ -26,7 +26,7 @@ A small Windows desktop shell for the hosted PowerPOS application.
 
 ### Installer (recommended)
 
-Run **`PowerPOS-client-for-window-1.0.2.msi`** and approve the Windows Installer prompt.
+Run **`PowerPOS-client-for-window-1.0.3.msi`** and approve the Windows Installer prompt.
 It installs per-machine to:
 
 ```text
